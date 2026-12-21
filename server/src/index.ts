@@ -16,9 +16,9 @@ app.use(
     })
 );
 
-app.use("/", (_req: Request, res: Response) => res.status(200).json({ success: true }));
 app.use("/auth", authRoute);
 app.use("/auth", transactionRoute);
+app.use("/", (_req: Request, res: Response) => res.status(200).json({ success: true }));
 const port = Number(process.env.PORT) || 5031;
 const server = async () => {
     try {
