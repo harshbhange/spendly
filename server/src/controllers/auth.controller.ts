@@ -4,12 +4,14 @@ import { User } from "../models/user/user.model";
 import { comparePassword, hashPassword } from "../utils/bcrypt";
 import { generateToken } from "../utils/jwt";
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
     httpOnly: true,
-    sameSite: "lax" as const,
+    sameSite: isProduction ? "none" as const : "lax" as const,
     path: "/",
     maxAge: 1000 * 60 * 60 * 24 * 7,
-    secure: process.env.NODE_ENV === "production",
+    secure: isProduction,
 };
 
 const registerUser = async (req: Request, res: Response) => {
