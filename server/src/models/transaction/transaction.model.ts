@@ -8,7 +8,11 @@ const TransactionMongooseSchema = new Schema(
         category: { type: String, trim: true, required: true },
         description: { type: String, required: false, trim: true },
         userId: { type: Schema.Types.ObjectId, ref: "user", required: true },
-        date: { type: Date, required: true },
+        date: {
+            type: Date,
+            required: true,
+            default: Date.now,
+        },
     },
     { timestamps: true }
 );

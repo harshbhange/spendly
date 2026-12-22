@@ -32,10 +32,7 @@ const createTransactionController = async (req: Request, res: Response) => {
     }
 };
 
-const getTransactionsController = async (
-    req: Request,
-    res: Response
-) => {
+const getTransactionsController = async (req: Request, res: Response) => {
     try {
         const userId = req.user?.id;
         const { type, search } = req.query;

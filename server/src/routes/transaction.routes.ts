@@ -15,21 +15,14 @@ import { getDashboardSummaryController } from "../controllers/dashboard.controll
 
 const transactionRoute = Router();
 
+
 transactionRoute.use(authMiddleware);
-transactionRoute.post(
-    "/transaction/create",
-    validateCreateTransaction,
-    createTransactionController
-);
 transactionRoute.get("/transaction/all", getTransactionsController);
 transactionRoute.get("/transaction/:id", getTransactionByIdController);
-transactionRoute.patch(
-    "/transaction/update/:id",
-    validateUpdateTransaction,
-    updateTransactionByIdController
-);
 transactionRoute.delete("/transaction/delete/:id", deleteTransactionByIdController);
 
-transactionRoute.get("/dashboard/summary", getDashboardSummaryController);
+transactionRoute.get("/transaction/dashboard/summary", getDashboardSummaryController);
 
+transactionRoute.post("/transaction/create", validateCreateTransaction, createTransactionController);
+transactionRoute.patch("/transaction/update/:id", validateUpdateTransaction, updateTransactionByIdController)
 export default transactionRoute;
