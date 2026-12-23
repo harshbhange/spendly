@@ -18,6 +18,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import ThemeButton from "./theme.button"
 
 export function UserButton() {
   const { user, checkAuth } = useAuth()
@@ -70,6 +71,10 @@ export function UserButton() {
 
         <DropdownMenuSeparator />
 
+        <DropdownMenuGroup>
+
+          <ThemeButton />
+        </DropdownMenuGroup>
         <DropdownMenuGroup>
           <DropdownMenuItem
             onClick={handleLogout}
