@@ -4,9 +4,9 @@ import { AppRoutes } from "./routes"
 function App() {
   useServerHealth()
   return (
-    <>
+    <div>
       <AppRoutes />
-    </>
+    </div>
   )
 }
 
